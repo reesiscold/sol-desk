@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths: ["site/**"]
   workflow_dispatch:
+  # A tick push is made with GITHUB_TOKEN, so it does not start the push trigger above.
+  workflow_run:
+    workflows: ["tick"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -17,6 +21,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
