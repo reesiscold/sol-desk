@@ -1,0 +1,20 @@
+{
+  "symbol": "SOLUSDT",
+  "timeframe": "5m",
+  "price_source": "Binance spot via data-api.binance.vision (not the futures price)",
+  "strategy_label": "Trend Surge (reimplementation of GapAlgo's published logic)",
+  "last_tick_ms": 1796740139522,
+  "bot_enabled": true,
+  "usd_per_gbp": 1.2994269527138533,
+  "fx_source": "open.er-api.com",
+  "entry_mode": "trend_surge",
+  "actions_url": "",
+  "settings_hint": "Pause with the BOT_ENABLED repository variable, or set bot_enabled: false in config.yaml.",
+  "last_processed_open_time": 1796739600000,
+  "wallet_usdt": 12994.269527138533,
+  "cooldown_until_ms": 0,
+  "daily_realised": {},
+  "position": null,
+  "last_event": "Armed on the latest closed candle. The next one can open a paper long.",
+  "last_price": 59.74
+}

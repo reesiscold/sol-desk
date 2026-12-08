@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1016">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SOL Desk">
+  <title>SOL Desk</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-startup-image" href="splash.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Paper only · no API keys</p>
+      <h1>SOL Desk</h1>
+    </div>
+    <button id="theme" class="ghost" type="button">Light</button>
+  </header>
+  <p class="note">The 24/7 book runs on GitHub Actions, not in this tab. iPhone Safari suspends a background page, so the live chart pauses when you leave. The cloud tick keeps the paper position.</p>
+  <nav class="tabs">
+    <button type="button" class="tab on" data-tab="desk">Desk</button>
+    <button type="button" class="tab" data-tab="whatif">What-if</button>
+  </nav>
+  <main id="desk">
+    <article class="hero">
+      <p id="hero-kicker" class="eyebrow">Flat</p>
+      <p id="hero-gbp" class="hero-num">£0.00</p>
+      <p id="hero-usdt" class="muted">0.00 USDT</p>
+      <p id="hero-meta" class="muted">Waiting for the first cloud tick</p>
+    </article>
+    <section class="chips" aria-label="Indicators">
+      <span id="chip-at" class="chip">AlphaTrend</span>
+      <span id="chip-surge" class="chip">Trend Surge</span>
+      <span id="chip-ready" class="chip">Both green = ready</span>
+    </section>
+    <p id="fresh" class="muted"></p>
+    <p id="source" class="muted"></p>
+    <div id="chart" class="chart"></div>
+    <section class="cards">
+      <article class="card"><h2>Win rate</h2><p id="win" class="figure">—</p></article>
+      <article class="card"><h2>Fees</h2><p id="fees" class="figure">—</p></article>
+      <article class="card"><h2>Today</h2><p id="today" class="figure">—</p></article>
+      <article class="card"><h2>Trades</h2><p id="count" class="figure">—</p></article>
+    </section>
+    <section class="panel">
+      <h2>Equity</h2>
+      <div class="chart short"><canvas id="equity"></canvas></div>
+    </section>
+    <section class="panel">
+      <h2>Trades</h2>
+      <div id="trades" class="trades"></div>
+    </section>
+    <p id="controls" class="note"></p>
+  </main>
+  <main id="whatif" hidden>
+    <p class="note">This replay stays in the browser. It does not change the cloud book. Trend Surge here is the same reimplementation as the bot.</p>
+    <div class="controls">
+      <label>Candle
+        <select id="tf"><option>5m</option><option>15m</option></select>
+      </label>
+      <label class="check"><input id="ema" type="checkbox"> EMA200 filter</label>
+      <label class="check"><input id="vol" type="checkbox"> Volume filter</label>
+      <button id="replay" class="primary" type="button">Replay last 30 days</button>
+    </div>
+    <p id="replay-out" class="hero-num small">—</p>
+    <p id="replay-detail" class="muted"></p>
+  </main>
+  <footer class="foot">AlphaTrend 1.5 with Trend Surge. ATR stop is the safety net. Take-profit is off. Not financial advice. 10× can wipe the £1,500 margin.</footer>
+  <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

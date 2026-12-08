@@ -1,0 +1,105 @@
+# SOL Desk configuration.
+# mode: sim needs no account. testnet sends paper orders only.
+# Real-money trading is not a mode this file can turn on.
+# Cloud tick reads this. A GitHub Actions variable named BOT_ENABLED overrides it when set.
+bot_enabled: true
+mode: sim
+symbol: SOLUSDT
+
+# Candle size the signal is judged on. Closed candles only. Default is 5 minutes.
+timeframe: 5m
+
+# Where live prices come from.
+# mainnet = public Binance USD-M prices (real market, read-only, no key).
+# testnet = paper-exchange prices, which can differ from the real market.
+# Orders never follow this setting. Orders only go to the paper host below.
+market_data: mainnet
+
+# Paper order host. Allowed: testnet.binancefuture.com or demo-fapi.binance.com.
+# fapi.binance.com is the real exchange and is refused in code.
+paper_rest_host: testnet.binancefuture.com
+
+account:
+  # Paper wallet the equity curve starts from. This is not the margin of one trade.
+  starting_balance_gbp: 10000.0
+  # Cash set aside for one trade, in pounds, then converted to USDT.
+  margin_per_trade_gbp: 1500.0
+  # 10x leverage means the position notional is about 10 times the margin.
+  leverage: 10
+  # 1 keeps a single position. 0 blocks new entries. This strategy does not scale in.
+  max_open_positions: 1
+
+risk:
+  # atr follows volatility. percent is a fixed percent of price (0.8 means 0.8%).
+  # target_mode off means AlphaTrend's sell is the exit. The ATR stop stays on as a safety net.
+  stop_mode: atr
+  target_mode: "off"
+  atr_period: 14
+  stop_atr_mult: 1.8
+  target_atr_mult: 3.2
+  stop_percent: 0.8
+  target_percent: 1.6
+  # Closed candles to wait after an exit before the next entry. 3 on a 5m chart is 15 minutes.
+  cooldown_candles: 3
+  # London-day loss that blocks new trades and flattens the open one. 0 turns it off.
+  daily_max_loss_gbp: 300.0
+  # Used only by the simulator's approximate isolated-liquidation price.
+  maintenance_margin_rate: 0.005
+
+costs:
+  # 0.0005 is 0.05% taker fee per fill (Binance USD-M regular taker). Charged on entry and exit.
+  taker_fee_rate: 0.0005
+  # 2 basis points of adverse slippage each fill (1 bp = 0.01%).
+  slippage_bps: 2.0
+
+strategy:
+  # trend_surge: long when AlphaTrend is green and Trend Surge is bullish.
+  # crossover: the older AlphaTrend cross only, kept so a comparison backtest can run.
+  entry_mode: trend_surge
+  # Shorts stay off. A red AlphaTrend closes a long; it does not open a short.
+  allow_shorts: false
+  alphatrend:
+    period: 14
+    # 1.5 is the band multiplier. Green means the line is above its value from two bars ago.
+    coeff: 1.5
+    # false uses Money Flow Index, which is the original AlphaTrend choice. true uses RSI.
+    use_rsi: false
+  # Reimplementation of GapAlgo Trend Surge's published description. The Pine source is closed.
+  trend_surge:
+    fast: 21
+    slow: 55
+    slope_bars: 3
+    chop_sensitivity: 1.0
+    chop_lookback: 100
+    strength_lookback: 200
+    ribbon:
+      ema1: 8
+      ema2: 13
+      ema3: 21
+      ema4: 34
+      ema5: 55
+  ema_filter:
+    enabled: false
+    period: 200
+  volume_filter:
+    enabled: false
+    sma_period: 20
+    multiplier: 1.2
+
+fx:
+  # Used only when both free GBP/USD sources fail.
+  fallback_usd_per_gbp: 1.27
+  refresh_seconds: 300
+
+server:
+  port: 8000
+  # false binds to this computer only (127.0.0.1).
+  # true binds to 0.0.0.0 so a phone on the same Wi-Fi can connect.
+  # LAN mode requires DASHBOARD_PIN in .env and still must not be exposed to the internet.
+  # Do not port-forward this, and do not put it behind a public tunnel.
+  lan_mode: false
+
+notify:
+  # Repeating phone status, in minutes. 0 is off. 60 is hourly.
+  # Telegram and ntfy credentials live in .env, not here.
+  status_minutes: 0

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1016">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SOL Desk">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SOL Desk</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/icon-180.png">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="login" class="login hidden" hidden>
+    <form id="login-form" class="login-card">
+      <p class="eyebrow">SOL Desk</p>
+      <h1>Enter the PIN</h1>
+      <p class="muted">This computer is sharing the desk on your home Wi-Fi. The PIN is the one in <code>.env</code>.</p>
+      <label class="sr-only" for="username">Name</label>
+      <input id="username" name="username" type="text" autocomplete="username" class="sr-only" tabindex="-1">
+      <label for="pin">PIN</label>
+      <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" enterkeyhint="go" required minlength="4">
+      <button type="submit" class="primary">Unlock</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">S</span>
+      <div>
+        <h1>SOL Desk</h1>
+        <p id="subtitle" class="muted">SOLUSDT perpetual · paper only</p>
+      </div>
+    </div>
+    <div class="price-block">
+      <p id="price" class="price">—</p>
+      <p id="next-candle" class="muted">Waiting for prices</p>
+    </div>
+  </header>
+
+  <p id="banner" class="banner hidden" role="status"></p>
+
+  <section id="chips" class="chips" aria-label="Indicators">
+    <span id="chip-at" class="chip">AlphaTrend …</span>
+    <span id="chip-surge" class="chip">Trend Surge …</span>
+    <span id="chip-ready" class="chip">Both green = ready</span>
+  </section>
+
+  <section class="strip" aria-label="Session">
+    <span id="mode-pill" class="pill">SIM</span>
+    <span id="run-pill" class="pill">Stopped</span>
+    <span id="link-pill" class="pill">Prices …</span>
+    <span id="fx-pill" class="pill">GBP …</span>
+  </section>
+
+  <div class="action-bar" role="group" aria-label="Controls">
+    <button id="start" class="primary" type="button">Start</button>
+    <button id="stop" class="ghost" type="button">Stop</button>
+    <button id="close" class="danger wide" type="button">Close position</button>
+  </div>
+
+  <section class="cards" aria-label="Performance">
+    <article class="card">
+      <h2>Unrealised</h2>
+      <p id="unreal-gbp" class="figure">—</p>
+      <p id="unreal-usdt" class="muted">—</p>
+    </article>
+    <article class="card">
+      <h2>Realised</h2>
+      <p id="real-gbp" class="figure">—</p>
+      <p id="real-usdt" class="muted">—</p>
+    </article>
+    <article class="card">
+      <h2>Equity</h2>
+      <p id="equity-gbp" class="figure">—</p>
+      <p id="equity-usdt" class="muted">—</p>
+    </article>
+    <article class="card">
+      <h2>Win rate</h2>
+      <p id="win-rate" class="figure">—</p>
+      <p id="win-detail" class="muted">No closed trades</p>
+    </article>
+    <article class="card">
+      <h2>Fees paid</h2>
+      <p id="fees-gbp" class="figure">—</p>
+      <p id="fees-usdt" class="muted">—</p>
+    </article>
+    <article class="card">
+      <h2>Today</h2>
+      <p id="day-gbp" class="figure">—</p>
+      <p id="day-detail" class="muted">London day</p>
+    </article>
+  </section>
+
+  <p id="cost-hint" class="hint"></p>
+  <p id="last-event" class="hint"></p>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Price</h2>
+      <p id="chart-note" class="muted">AlphaTrend on closed candles</p>
+    </div>
+    <div id="chart" class="chart"></div>
+    <p id="chart-fallback" class="muted hidden">The chart library did not load. Prices and the trade log still work.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Equity</h2>
+    </div>
+    <div class="chart short"><canvas id="equity"></canvas></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Position</h2>
+    </div>
+    <div id="position" class="position">Flat. No open position.</div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Trades</h2>
+      <p class="muted">Net is after fees. Slippage is already inside the fill.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Opened</th>
+            <th>Closed</th>
+            <th>Side</th>
+            <th>Qty</th>
+            <th>Entry</th>
+            <th>Exit</th>
+            <th>Gross</th>
+            <th>Fees</th>
+            <th>Slippage</th>
+            <th>Net USDT</th>
+            <th>Net £</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody id="trades"></tbody>
+      </table>
+    </div>
+    <p id="trades-empty" class="muted">No trades yet. Press Start and wait for a closed 5-minute candle.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Settings</h2>
+      <p class="muted">Saved on this computer in config.yaml. Phone alerts use .env.</p>
+    </div>
+    <form id="config-form" class="config"></form>
+    <p id="config-msg" class="hint" role="status"></p>
+  </section>
+
+  <footer class="foot">
+    <p>Paper trading only. 10× leverage can wipe the margin on a move of about 10%. This is not financial advice. Do not open this port to the internet.</p>
+    <button id="lock" class="text-btn hidden" type="button">Lock</button>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
