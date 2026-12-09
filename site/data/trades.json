@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "side": "long",
+    "qty": 320.16,
+    "entry_time": 1796753699999,
+    "exit_time": 1796757299999,
+    "entry_price": 60.932184,
+    "exit_price": 60.367924,
+    "stop_price": 60.38,
+    "take_profit": 0.0,
+    "liq_price": 55.14362652,
+    "margin_usdt": 1950.831249195282,
+    "leverage": 10,
+    "gross_pnl_usdt": -180.65348159999917,
+    "entry_fee": 9.75402401472,
+    "exit_fee": 9.66369727392,
+    "fees_usdt": 19.417721288640003,
+    "slippage_usdt": 7.767081599999415,
+    "net_pnl_usdt": -200.07120288863916,
+    "net_pnl_gbp": -153.8353481146833,
+    "usd_per_gbp": 1.300554166130188,
+    "exit_reason": "STOP",
+    "fee_note": "simulated taker",
+    "entry_candle_open": 1796753400000,
+    "atr": 0.30624851492208865
+  }
+]
