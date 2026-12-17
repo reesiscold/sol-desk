@@ -3,14 +3,14 @@
   "timeframe": "5m",
   "price_source": "Binance spot via data-api.binance.vision (not the futures price)",
   "strategy_label": "Trend Surge (reimplementation of GapAlgo's published logic)",
-  "last_tick_ms": 1797475048416,
+  "last_tick_ms": 1797497610878,
   "bot_enabled": true,
   "usd_per_gbp": 1.2765066608117561,
   "fx_source": "open.er-api.com",
   "entry_mode": "trend_surge",
   "actions_url": "https://github.com/reesiscold/sol-desk/actions/workflows/tick.yml",
   "settings_hint": "Pause with the BOT_ENABLED repository variable, or set bot_enabled: false in config.yaml.",
-  "last_processed_open_time": 1797474600000,
+  "last_processed_open_time": 1797497100000,
   "wallet_usdt": 12190.435713430383,
   "cooldown_until_ms": 1797402600000,
   "daily_realised": {
@@ -38,5 +38,5 @@
     "atr": 0.18361403690832429
   },
   "last_event": "holding",
-  "last_price": 55.29
+  "last_price": 56.38
 }
