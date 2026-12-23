@@ -548,5 +548,21 @@
     "fee_note": "simulated taker",
     "entry_candle_open": 1797969300000,
     "atr": 0.18396387885678817
+  },
+  {
+    "side": "long",
+    "qty": 324.45,
+    "entry_price": 59.131823999999995,
+    "entry_time": 1798049399999,
+    "entry_candle_open": 1798049100000,
+    "sl": 58.81,
+    "tp": 0.0,
+    "liq": 53.514300719999994,
+    "margin_usdt": 1918.5412946828267,
+    "entry_fee": 9.592660148399998,
+    "entry_slippage": 3.8362967999990816,
+    "leverage": 10,
+    "atr": 0.17718351135327,
+    "status": "open"
   }
 ]
