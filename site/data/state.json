@@ -3,16 +3,16 @@
   "timeframe": "5m",
   "price_source": "Binance spot via data-api.binance.vision (not the futures price)",
   "strategy_label": "Trend Surge (reimplementation of GapAlgo's published logic)",
-  "last_tick_ms": 1798150188342,
+  "last_tick_ms": 1798166123287,
   "bot_enabled": true,
-  "usd_per_gbp": 1.2752629592221916,
+  "usd_per_gbp": 1.2782264352565529,
   "fx_source": "open.er-api.com",
   "entry_mode": "trend_surge",
   "actions_url": "https://github.com/reesiscold/sol-desk/actions/workflows/tick.yml",
   "settings_hint": "Pause with the BOT_ENABLED repository variable, or set bot_enabled: false in config.yaml.",
-  "last_processed_open_time": 1798149600000,
-  "wallet_usdt": 14188.970301539819,
-  "cooldown_until_ms": 1798137300000,
+  "last_processed_open_time": 1798165800000,
+  "wallet_usdt": 14052.59742170998,
+  "cooldown_until_ms": 1798158300000,
   "daily_realised": {
     "2026-12-08": -200.07120288863916,
     "2026-12-09": 74.5608779787247,
@@ -27,9 +27,24 @@
     "2026-12-20": -87.31921848358867,
     "2026-12-22": 454.1872870909429,
     "2026-12-23": -85.21420274009759,
-    "2026-12-24": 395.3518027822582
+    "2026-12-24": 395.3518027822582,
+    "2026-12-25": -126.78622328191972
   },
-  "position": null,
-  "last_event": "waiting \u2014 Trend Surge is chop",
-  "last_price": 60.36
+  "position": {
+    "side": "long",
+    "qty": 312.92,
+    "entry_price": 61.272251999999995,
+    "entry_time": 1798159199999,
+    "entry_candle_open": 1798158900000,
+    "sl": 60.97,
+    "tp": 0.0,
+    "liq": 55.45138806,
+    "margin_usdt": 1917.3396528848293,
+    "entry_fee": 9.58665654792,
+    "entry_slippage": 3.833895839998936,
+    "leverage": 10,
+    "atr": 0.16999476410575073
+  },
+  "last_event": "holding",
+  "last_price": 61.55
 }
